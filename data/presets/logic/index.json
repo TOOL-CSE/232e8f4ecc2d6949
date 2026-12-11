@@ -1,0 +1,11 @@
+{
+  "default": "ripple",
+  "presets": [
+    "halfAdder",
+    "fullAdder",
+    "srLatch",
+    "ripple",
+    "sync",
+    "blank"
+  ]
+}

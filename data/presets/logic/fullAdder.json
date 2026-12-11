@@ -1,0 +1,288 @@
+{
+  "name": "Bộ cộng toàn phần (full adder)",
+  "circuit": {
+    "nodes": [
+      {
+        "id": "a",
+        "type": "switch",
+        "x": 40,
+        "y": 46,
+        "params": {
+          "label": "A"
+        }
+      },
+      {
+        "id": "b",
+        "type": "switch",
+        "x": 40,
+        "y": 126,
+        "params": {
+          "label": "B"
+        }
+      },
+      {
+        "id": "ci",
+        "type": "switch",
+        "x": 40,
+        "y": 216,
+        "params": {
+          "label": "Cin"
+        }
+      },
+      {
+        "id": "x1",
+        "type": "xor",
+        "x": 160,
+        "y": 50,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "x2",
+        "type": "xor",
+        "x": 320,
+        "y": 60,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "a1",
+        "type": "and",
+        "x": 320,
+        "y": 140,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "a2",
+        "type": "and",
+        "x": 320,
+        "y": 230,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "o",
+        "type": "or",
+        "x": 460,
+        "y": 170,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "s",
+        "type": "led",
+        "x": 480,
+        "y": 66,
+        "params": {
+          "label": "S"
+        }
+      },
+      {
+        "id": "co",
+        "type": "led",
+        "x": 600,
+        "y": 176,
+        "params": {
+          "label": "Cout"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w_a_out_x1_in0",
+        "from": {
+          "node": "a",
+          "port": "out"
+        },
+        "to": {
+          "node": "x1",
+          "port": "in0"
+        },
+        "points": []
+      },
+      {
+        "id": "w_b_out_x1_in1",
+        "from": {
+          "node": "b",
+          "port": "out"
+        },
+        "to": {
+          "node": "x1",
+          "port": "in1"
+        },
+        "points": []
+      },
+      {
+        "id": "w_x1_out_x2_in0",
+        "from": {
+          "node": "x1",
+          "port": "out"
+        },
+        "to": {
+          "node": "x2",
+          "port": "in0"
+        },
+        "points": []
+      },
+      {
+        "id": "w_ci_out_x2_in1",
+        "from": {
+          "node": "ci",
+          "port": "out"
+        },
+        "to": {
+          "node": "x2",
+          "port": "in1"
+        },
+        "points": [
+          {
+            "x": 280,
+            "y": 230
+          },
+          {
+            "x": 280,
+            "y": 90
+          }
+        ]
+      },
+      {
+        "id": "w_x1_out_a1_in0",
+        "from": {
+          "node": "x1",
+          "port": "out"
+        },
+        "to": {
+          "node": "a1",
+          "port": "in0"
+        },
+        "points": [
+          {
+            "x": 240,
+            "y": 70
+          },
+          {
+            "x": 240,
+            "y": 150
+          }
+        ]
+      },
+      {
+        "id": "w_ci_out_a1_in1",
+        "from": {
+          "node": "ci",
+          "port": "out"
+        },
+        "to": {
+          "node": "a1",
+          "port": "in1"
+        },
+        "points": [
+          {
+            "x": 280,
+            "y": 230
+          },
+          {
+            "x": 280,
+            "y": 170
+          }
+        ]
+      },
+      {
+        "id": "w_a_out_a2_in0",
+        "from": {
+          "node": "a",
+          "port": "out"
+        },
+        "to": {
+          "node": "a2",
+          "port": "in0"
+        },
+        "points": [
+          {
+            "x": 110,
+            "y": 60
+          },
+          {
+            "x": 110,
+            "y": 240
+          }
+        ]
+      },
+      {
+        "id": "w_b_out_a2_in1",
+        "from": {
+          "node": "b",
+          "port": "out"
+        },
+        "to": {
+          "node": "a2",
+          "port": "in1"
+        },
+        "points": [
+          {
+            "x": 130,
+            "y": 140
+          },
+          {
+            "x": 130,
+            "y": 260
+          }
+        ]
+      },
+      {
+        "id": "w_x2_out_s_in",
+        "from": {
+          "node": "x2",
+          "port": "out"
+        },
+        "to": {
+          "node": "s",
+          "port": "in"
+        },
+        "points": []
+      },
+      {
+        "id": "w_a1_out_o_in0",
+        "from": {
+          "node": "a1",
+          "port": "out"
+        },
+        "to": {
+          "node": "o",
+          "port": "in0"
+        },
+        "points": []
+      },
+      {
+        "id": "w_a2_out_o_in1",
+        "from": {
+          "node": "a2",
+          "port": "out"
+        },
+        "to": {
+          "node": "o",
+          "port": "in1"
+        },
+        "points": []
+      },
+      {
+        "id": "w_o_out_co_in",
+        "from": {
+          "node": "o",
+          "port": "out"
+        },
+        "to": {
+          "node": "co",
+          "port": "in"
+        },
+        "points": []
+      }
+    ]
+  }
+}

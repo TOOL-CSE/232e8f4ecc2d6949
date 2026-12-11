@@ -1,0 +1,161 @@
+{
+  "name": "Chốt SR bằng cổng NOR",
+  "circuit": {
+    "nodes": [
+      {
+        "id": "r",
+        "type": "switch",
+        "x": 40,
+        "y": 36,
+        "params": {
+          "label": "R"
+        }
+      },
+      {
+        "id": "s",
+        "type": "switch",
+        "x": 40,
+        "y": 196,
+        "params": {
+          "label": "S"
+        }
+      },
+      {
+        "id": "n1",
+        "type": "nor",
+        "x": 180,
+        "y": 40,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "n2",
+        "type": "nor",
+        "x": 180,
+        "y": 180,
+        "params": {
+          "inputs": 2
+        }
+      },
+      {
+        "id": "q",
+        "type": "led",
+        "x": 340,
+        "y": 46,
+        "params": {
+          "label": "Q"
+        }
+      },
+      {
+        "id": "qn",
+        "type": "led",
+        "x": 340,
+        "y": 186,
+        "params": {
+          "label": "Qn"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w_r_out_n1_in0",
+        "from": {
+          "node": "r",
+          "port": "out"
+        },
+        "to": {
+          "node": "n1",
+          "port": "in0"
+        },
+        "points": []
+      },
+      {
+        "id": "w_s_out_n2_in1",
+        "from": {
+          "node": "s",
+          "port": "out"
+        },
+        "to": {
+          "node": "n2",
+          "port": "in1"
+        },
+        "points": []
+      },
+      {
+        "id": "w_n1_out_n2_in0",
+        "from": {
+          "node": "n1",
+          "port": "out"
+        },
+        "to": {
+          "node": "n2",
+          "port": "in0"
+        },
+        "points": [
+          {
+            "x": 264,
+            "y": 120
+          },
+          {
+            "x": 160,
+            "y": 120
+          },
+          {
+            "x": 160,
+            "y": 190
+          }
+        ]
+      },
+      {
+        "id": "w_n2_out_n1_in1",
+        "from": {
+          "node": "n2",
+          "port": "out"
+        },
+        "to": {
+          "node": "n1",
+          "port": "in1"
+        },
+        "points": [
+          {
+            "x": 276,
+            "y": 140
+          },
+          {
+            "x": 148,
+            "y": 140
+          },
+          {
+            "x": 148,
+            "y": 70
+          }
+        ]
+      },
+      {
+        "id": "w_n1_out_q_in",
+        "from": {
+          "node": "n1",
+          "port": "out"
+        },
+        "to": {
+          "node": "q",
+          "port": "in"
+        },
+        "points": []
+      },
+      {
+        "id": "w_n2_out_qn_in",
+        "from": {
+          "node": "n2",
+          "port": "out"
+        },
+        "to": {
+          "node": "qn",
+          "port": "in"
+        },
+        "points": []
+      }
+    ]
+  }
+}

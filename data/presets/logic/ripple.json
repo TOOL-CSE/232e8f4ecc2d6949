@@ -1,0 +1,335 @@
+{
+  "name": "Bộ đếm gợn 3 bit (JK flip-flop)",
+  "circuit": {
+    "nodes": [
+      {
+        "id": "one",
+        "type": "const",
+        "x": 40,
+        "y": 30,
+        "params": {
+          "value": 1
+        }
+      },
+      {
+        "id": "clk",
+        "type": "clock",
+        "x": 40,
+        "y": 120,
+        "params": {
+          "label": "CLK"
+        }
+      },
+      {
+        "id": "f0",
+        "type": "jkff",
+        "x": 160,
+        "y": 74,
+        "params": {
+          "label": "Q0",
+          "edge": "fall"
+        }
+      },
+      {
+        "id": "f1",
+        "type": "jkff",
+        "x": 300,
+        "y": 74,
+        "params": {
+          "label": "Q1",
+          "edge": "fall"
+        }
+      },
+      {
+        "id": "f2",
+        "type": "jkff",
+        "x": 440,
+        "y": 74,
+        "params": {
+          "label": "Q2",
+          "edge": "fall"
+        }
+      },
+      {
+        "id": "zero",
+        "type": "const",
+        "x": 560,
+        "y": 150,
+        "params": {
+          "value": 0
+        }
+      },
+      {
+        "id": "hex",
+        "type": "hex",
+        "x": 620,
+        "y": 60
+      }
+    ],
+    "wires": [
+      {
+        "id": "w_one_f0_J",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f0",
+          "port": "J"
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 44
+          },
+          {
+            "x": 140,
+            "y": 90
+          }
+        ]
+      },
+      {
+        "id": "w_one_f0_K",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f0",
+          "port": "K"
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 44
+          },
+          {
+            "x": 140,
+            "y": 138
+          }
+        ]
+      },
+      {
+        "id": "w_one_f1_J",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f1",
+          "port": "J"
+        },
+        "points": [
+          {
+            "x": 280,
+            "y": 44
+          },
+          {
+            "x": 280,
+            "y": 90
+          }
+        ]
+      },
+      {
+        "id": "w_one_f1_K",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f1",
+          "port": "K"
+        },
+        "points": [
+          {
+            "x": 280,
+            "y": 44
+          },
+          {
+            "x": 280,
+            "y": 138
+          }
+        ]
+      },
+      {
+        "id": "w_one_f2_J",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f2",
+          "port": "J"
+        },
+        "points": [
+          {
+            "x": 420,
+            "y": 44
+          },
+          {
+            "x": 420,
+            "y": 90
+          }
+        ]
+      },
+      {
+        "id": "w_one_f2_K",
+        "from": {
+          "node": "one",
+          "port": "out"
+        },
+        "to": {
+          "node": "f2",
+          "port": "K"
+        },
+        "points": [
+          {
+            "x": 420,
+            "y": 44
+          },
+          {
+            "x": 420,
+            "y": 138
+          }
+        ]
+      },
+      {
+        "id": "w_clk_out_f0_CLK",
+        "from": {
+          "node": "clk",
+          "port": "out"
+        },
+        "to": {
+          "node": "f0",
+          "port": "CLK"
+        },
+        "points": [
+          {
+            "x": 120,
+            "y": 134
+          },
+          {
+            "x": 120,
+            "y": 114
+          }
+        ]
+      },
+      {
+        "id": "w_f0_q_f1_CLK",
+        "from": {
+          "node": "f0",
+          "port": "q"
+        },
+        "to": {
+          "node": "f1",
+          "port": "CLK"
+        },
+        "points": [
+          {
+            "x": 262,
+            "y": 90
+          },
+          {
+            "x": 262,
+            "y": 114
+          }
+        ]
+      },
+      {
+        "id": "w_f1_q_f2_CLK",
+        "from": {
+          "node": "f1",
+          "port": "q"
+        },
+        "to": {
+          "node": "f2",
+          "port": "CLK"
+        },
+        "points": [
+          {
+            "x": 402,
+            "y": 90
+          },
+          {
+            "x": 402,
+            "y": 114
+          }
+        ]
+      },
+      {
+        "id": "w_f0_q_hex_b0",
+        "from": {
+          "node": "f0",
+          "port": "q"
+        },
+        "to": {
+          "node": "hex",
+          "port": "b0"
+        },
+        "points": [
+          {
+            "x": 244,
+            "y": 180
+          },
+          {
+            "x": 580,
+            "y": 180
+          },
+          {
+            "x": 580,
+            "y": 78
+          }
+        ]
+      },
+      {
+        "id": "w_f1_q_hex_b1",
+        "from": {
+          "node": "f1",
+          "port": "q"
+        },
+        "to": {
+          "node": "hex",
+          "port": "b1"
+        },
+        "points": [
+          {
+            "x": 384,
+            "y": 190
+          },
+          {
+            "x": 592,
+            "y": 190
+          },
+          {
+            "x": 592,
+            "y": 98
+          }
+        ]
+      },
+      {
+        "id": "w_f2_q_hex_b2",
+        "from": {
+          "node": "f2",
+          "port": "q"
+        },
+        "to": {
+          "node": "hex",
+          "port": "b2"
+        },
+        "points": []
+      },
+      {
+        "id": "w_zero_out_hex_b3",
+        "from": {
+          "node": "zero",
+          "port": "out"
+        },
+        "to": {
+          "node": "hex",
+          "port": "b3"
+        },
+        "points": []
+      }
+    ]
+  }
+}
